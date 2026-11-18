@@ -3,8 +3,8 @@ self_update.auto = true
 trusted_config_paths = ["/workspaces"]
 
 [tools]
-openbao = "2.7.2"
-fnox = "1.48.0"
+openbao = "2"
+fnox = "1"
 
 [env]
 VAULT_ADDR = "https://secrets.okami101.io"
