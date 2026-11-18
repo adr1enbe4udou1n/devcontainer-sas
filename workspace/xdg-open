@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+if [ -n "${BROWSER:-}" ] && command -v "$BROWSER" >/dev/null 2>&1; then
+    exec "$BROWSER" "$@"
+fi
+
+newest() {
+    ls -t "$@" 2>/dev/null | head -n 1
+}
+
+helper=$(newest \
+    "$HOME"/.vscode-server/cli/servers/*/server/bin/helpers/browser.sh \
+    "$HOME"/.vscode-server/bin/*/bin/helpers/browser.sh)
+if [ -z "$helper" ]; then
+    echo "xdg-open : aucun helper navigateur de VS Code trouvé" >&2
+    exit 1
+fi
+
+if [ -z "${VSCODE_IPC_HOOK_CLI:-}" ] || [ ! -S "$VSCODE_IPC_HOOK_CLI" ]; then
+    VSCODE_IPC_HOOK_CLI=$(newest "${XDG_RUNTIME_DIR:-/tmp}"/vscode-ipc-*.sock /tmp/vscode-ipc-*.sock)
+    export VSCODE_IPC_HOOK_CLI
+fi
+
+exec "$helper" "$@"

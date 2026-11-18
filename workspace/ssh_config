@@ -1,0 +1,5 @@
+Host ssh.okami101.io
+    StrictHostKeyChecking accept-new
+
+Host *
+    ProxyCommand nc -X connect -x proxy:3128 %h %p

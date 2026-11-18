@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "gitea": {
+      "command": "fnox",
+      "args": [
+        "exec",
+        "--",
+        "gitea-mcp",
+        "-t",
+        "stdio"
+      ],
+      "env": {
+        "FNOX_NON_INTERACTIVE": "1"
+      }
+    }
+  }
+}

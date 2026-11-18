@@ -1,0 +1,51 @@
+services:
+  workspace:
+    build:
+      context: ${HOME}/.config/devcontainer-sandbox/workspace
+    command: sleep infinity
+    depends_on:
+      - proxy
+    networks:
+      - sandbox
+    volumes:
+      - ${SSH_AUTH_SOCK:?agent SSH requis}:/run/ssh-agent.sock
+      - claude:/home/vscode/.claude
+      - codex:/home/vscode/.codex
+      - vibe:/home/vscode/.vibe
+      - mise-data:/home/vscode/.local/share/mise
+      - mise-state:/home/vscode/.local/state/mise
+      - nuget:/home/vscode/.nuget
+    environment:
+      HTTP_PROXY: http://proxy:3128
+      HTTPS_PROXY: http://proxy:3128
+      http_proxy: http://proxy:3128
+      https_proxy: http://proxy:3128
+      NO_PROXY: localhost,127.0.0.1,::1
+      no_proxy: localhost,127.0.0.1,::1
+      NODE_USE_ENV_PROXY: "1"
+      SSH_AUTH_SOCK: /run/ssh-agent.sock
+      CLAUDE_CONFIG_DIR: /home/vscode/.claude
+      JAVA_TOOL_OPTIONS: >-
+        -Dhttp.proxyHost=proxy -Dhttp.proxyPort=3128
+        -Dhttps.proxyHost=proxy -Dhttps.proxyPort=3128
+        -Dhttp.nonProxyHosts=localhost|127.0.0.1
+
+  proxy:
+    build:
+      context: ${HOME}/.config/devcontainer-sandbox/proxy
+    networks:
+      - sandbox
+      - egress
+
+networks:
+  sandbox:
+    internal: true
+  egress: {}
+
+volumes:
+  claude:
+  codex:
+  vibe:
+  mise-data:
+  mise-state:
+  nuget:

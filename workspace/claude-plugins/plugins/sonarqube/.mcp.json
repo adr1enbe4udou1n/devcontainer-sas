@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "sonarqube": {
+      "command": "fnox",
+      "args": [
+        "exec",
+        "--",
+        "java",
+        "-jar",
+        "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"
+      ],
+      "env": {
+        "FNOX_NON_INTERACTIVE": "1",
+        "STORAGE_PATH": "/home/vscode/.local/state/sonarqube-mcp",
+        "SONARQUBE_READ_ONLY": "true",
+        "SONARQUBE_LOG_TO_FILE_DISABLED": "true"
+      }
+    }
+  }
+}

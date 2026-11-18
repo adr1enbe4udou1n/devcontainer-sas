@@ -1,0 +1,16 @@
+{
+  "name": "sandbox",
+  "owner": { "name": "sandbox" },
+  "plugins": [
+    {
+      "name": "gitea",
+      "source": "./plugins/gitea",
+      "description": "Serveur MCP Gitea (gitea.com/gitea/gitea-mcp)"
+    },
+    {
+      "name": "sonarqube",
+      "source": "./plugins/sonarqube",
+      "description": "Serveur MCP SonarQube (SonarSource/sonarqube-mcp-server)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[daemon]
+enabled = true
+
+[providers.openbao]
+type = "vault"
+path = "kv/ci"
+credential_command = "bao login -method=oidc -field=token -no-store"
+
+[secrets.GITEA_ACCESS_TOKEN]
+provider = "openbao"
+value = "gitea/token"
+
+[secrets.SONARQUBE_TOKEN]
+provider = "openbao"
+value = "sonar/token"

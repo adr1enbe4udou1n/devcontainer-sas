@@ -1,0 +1,13 @@
+#!/bin/sh
+# Single OIDC login to OpenBao at attach time: fills the fnox daemon cache,
+# which the MCP servers (started with FNOX_NON_INTERACTIVE=1) then read
+# without opening a browser of their own.
+set -eu
+
+if fnox --non-interactive exec -- true 2>/dev/null; then
+    echo "sandbox-login : secrets déjà en cache"
+    exit 0
+fi
+
+echo "sandbox-login : connexion OIDC à OpenBao…"
+exec fnox exec -- true

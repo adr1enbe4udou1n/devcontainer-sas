@@ -1,0 +1,10 @@
+#!/bin/sh
+# bao sees "microsoft" in /proc/version (WSL2 kernel shared with the container) and opens the browser with "cmd.exe /c start <url>".
+set -eu
+
+if [ "$#" -ne 3 ] || [ "$1" != /c ] || [ "$2" != start ]; then
+    echo "cmd.exe : seul « /c start <url> » est pris en charge" >&2
+    exit 1
+fi
+
+exec xdg-open "$(printf '%s' "$3" | sed 's/\^&/\&/g')"

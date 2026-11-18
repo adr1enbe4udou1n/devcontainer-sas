@@ -1,0 +1,20 @@
+{
+  "sandbox": {
+    "enabled": false
+  },
+  "permissions": {
+    "allow": ["Bash"]
+  },
+  "extraKnownMarketplaces": {
+    "sandbox": {
+      "source": {
+        "source": "directory",
+        "path": "/opt/sandbox-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gitea@sandbox": true,
+    "sonarqube@sandbox": true
+  }
+}
