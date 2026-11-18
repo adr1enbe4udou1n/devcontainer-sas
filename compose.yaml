@@ -1,7 +1,7 @@
 services:
   workspace:
     build:
-      context: ${HOME}/.config/devcontainer-sandbox/workspace
+      context: ./workspace
     command: sleep infinity
     depends_on:
       - proxy
@@ -32,7 +32,7 @@ services:
 
   proxy:
     build:
-      context: ${HOME}/.config/devcontainer-sandbox/proxy
+      context: ./proxy
     networks:
       - sandbox
       - egress
