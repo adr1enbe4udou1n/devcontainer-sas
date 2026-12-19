@@ -1,10 +1,10 @@
-FROM mcr.microsoft.com/devcontainers/base:2.2.6-trixie
+FROM mcr.microsoft.com/devcontainers/base:2.2.7-trixie
 
 ARG TARGETARCH
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=2026.11.3
-ARG MISE_SHA256_X64=c2f7e814cb39f60b7f67a0ff36cb805e94128bf2dff09d175309d0f095b8cc3b
-ARG MISE_SHA256_ARM64=a9a2a66bbbe87ea9cc849e1f006606ae2b34f3d3ba56a54d5cd5d64b6557d164
+ARG MISE_VERSION=2026.12.13
+ARG MISE_SHA256_X64=5f60bd854e7d8c8d48554dd4e15e10d62225755413b1e8fd3a08eebff482acdf
+ARG MISE_SHA256_ARM64=cd01b6306bb8e9fc9d5620b8ef9715b48462e1d7e064b65a1bf0f32e3368535f
 # renovate: datasource=gitea-releases depName=gitea/gitea-mcp registryUrl=https://gitea.com
 ARG GITEA_MCP_VERSION=1.14.0
 ARG GITEA_MCP_SHA256_X64=38936d2c533e956caa70e986c3698f4923c57bde4c12c5b1aff59e30d3943656
