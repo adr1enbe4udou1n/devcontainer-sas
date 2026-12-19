@@ -14,8 +14,6 @@ ARG SONARQUBE_MCP_SHA256=d0acd4ed66e5e7625e8ac5fcf28251cabb6e3641b59d99ac19551b7
 
 ENV PATH=/home/vscode/.local/share/mise/shims:$PATH
 ENV BASH_ENV=/etc/mise-env.sh
-ENV FNOX_CONFIG_DIR=/etc/fnox
-ENV FNOX_DAEMON_SOCKET_DIR=/home/vscode/.cache/fnox-daemon
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends netcat-openbsd jq openjdk-21-jre-headless \
@@ -55,6 +53,8 @@ COPY codex-config.toml /etc/codex/config.toml
 COPY --chmod=755 xdg-open /usr/local/bin/xdg-open
 COPY --chmod=755 cmd.exe /usr/local/bin/cmd.exe
 COPY --chmod=755 sandbox-login /usr/local/bin/sandbox-login
+COPY --chmod=755 sandbox-mcp /usr/local/bin/sandbox-mcp
+COPY sandbox.env /etc/sandbox.env
 COPY claude-plugins /opt/sandbox-plugins
 
 RUN install -d -o vscode -g vscode \

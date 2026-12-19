@@ -1,0 +1,12 @@
+#!/bin/sh
+# Starts an MCP server with its secrets, for clients that give stdio servers a
+# minimal environment (Vibe): reload the container environment (sandbox.env)
+# and the mise one (VAULT_ADDR, GITEA_HOST, SONARQUBE_URL), then go through fnox.
+set -eu
+
+set -a
+. /etc/sandbox.env
+set +a
+eval "$(mise env --shell bash)"
+
+FNOX_NON_INTERACTIVE=1 exec fnox exec -- "$@"
