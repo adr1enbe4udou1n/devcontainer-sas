@@ -66,27 +66,6 @@ LABEL devcontainer.metadata='[{ \
             "settings": { \
                 "chat.agentHost.byokModels.enabled": true, \
                 "chat.agentHost.byokModels.directEndpoints.enabled": true \
-            }, \
-            "mcp": { \
-                "servers": { \
-                    "gitea": { \
-                        "type": "stdio", \
-                        "command": "fnox", \
-                        "args": ["exec", "--", "gitea-mcp", "-t", "stdio"], \
-                        "env": {"FNOX_NON_INTERACTIVE": "1"} \
-                    }, \
-                    "sonarqube": { \
-                        "type": "stdio", \
-                        "command": "fnox", \
-                        "args": ["exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"], \
-                        "env": { \
-                            "FNOX_NON_INTERACTIVE": "1", \
-                            "STORAGE_PATH": "/home/vscode/.local/state/sonarqube-mcp", \
-                            "SONARQUBE_READ_ONLY": "true", \
-                            "SONARQUBE_LOG_TO_FILE_DISABLED": "true" \
-                        } \
-                    } \
-                } \
             } \
         } \
     } \
@@ -96,12 +75,16 @@ RUN install -d -o vscode -g vscode \
         /home/vscode/.claude/projects \
         /home/vscode/.codex \
         /home/vscode/.vibe \
+        /home/vscode/.vscode-server/data/User \
         /home/vscode/.local/share/mise \
         /home/vscode/.local/state/mise \
         /home/vscode/.local/state/sonarqube-mcp \
         /home/vscode/.nuget \
         /home/vscode/.agents/skills \
-    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.local /home/vscode/.agents \
+    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.vscode-server /home/vscode/.local /home/vscode/.agents \
     && echo 'eval "$(mise env --shell bash 2>/dev/null)"' > /etc/mise-env.sh \
     && echo 'eval "$(mise activate bash)"' >> /home/vscode/.bashrc \
     && echo 'eval "$(mise activate zsh)"' >> /home/vscode/.zshrc
+
+# Native remote-user MCP configuration for VS Code Server.
+COPY --chown=vscode:vscode vscode-mcp.json /home/vscode/.vscode-server/data/User/mcp.json
