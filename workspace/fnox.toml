@@ -8,8 +8,8 @@ credential_command = "bao print token"
 
 [secrets.GITEA_ACCESS_TOKEN]
 provider = "openbao"
-value = "gitea/token"
+value = "gitea#token"
 
 [secrets.SONARQUBE_TOKEN]
 provider = "openbao"
-value = "sonar/token"
+value = "sonar#token"
