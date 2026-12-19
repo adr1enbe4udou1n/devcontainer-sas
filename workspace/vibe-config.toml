@@ -1,0 +1,32 @@
+active_model = "mistral-5-flash"
+
+[[models]]
+name = "mistral-5-flash"
+provider = "mistral"
+alias = "mistral-5-flash"
+
+[[models]]
+name = "mistral-5-nano"
+provider = "mistral"
+alias = "mistral-5-nano"
+
+[[mcp_servers]]
+name = "gitea"
+transport = "stdio"
+command = "fnox"
+args = ["exec", "--", "gitea-mcp", "-t", "stdio"]
+
+[mcp_servers.env]
+FNOX_NON_INTERACTIVE = "1"
+
+[[mcp_servers]]
+name = "sonarqube"
+transport = "stdio"
+command = "fnox"
+args = ["exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"]
+
+[mcp_servers.env]
+FNOX_NON_INTERACTIVE = "1"
+STORAGE_PATH = "/home/vscode/.local/state/sonarqube-mcp"
+SONARQUBE_READ_ONLY = "true"
+SONARQUBE_LOG_TO_FILE_DISABLED = "true"

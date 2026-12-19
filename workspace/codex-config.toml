@@ -1,0 +1,26 @@
+[mcp_servers.gitea]
+command = "fnox"
+args = ["exec", "--", "gitea-mcp", "-t", "stdio"]
+# Codex filters the environment of stdio servers; keep fnox and proxy settings.
+env_vars = [
+    "FNOX_CONFIG_DIR", "FNOX_DAEMON_SOCKET_DIR", "VAULT_ADDR", "GITEA_HOST",
+    "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "NO_PROXY", "no_proxy",
+]
+
+[mcp_servers.gitea.env]
+FNOX_NON_INTERACTIVE = "1"
+
+[mcp_servers.sonarqube]
+command = "fnox"
+args = ["exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"]
+env_vars = [
+    "FNOX_CONFIG_DIR", "FNOX_DAEMON_SOCKET_DIR", "VAULT_ADDR", "SONARQUBE_URL",
+    "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "NO_PROXY", "no_proxy",
+    "JAVA_TOOL_OPTIONS",
+]
+
+[mcp_servers.sonarqube.env]
+FNOX_NON_INTERACTIVE = "1"
+STORAGE_PATH = "/home/vscode/.local/state/sonarqube-mcp"
+SONARQUBE_READ_ONLY = "true"
+SONARQUBE_LOG_TO_FILE_DISABLED = "true"

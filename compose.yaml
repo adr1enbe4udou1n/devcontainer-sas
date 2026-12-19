@@ -13,6 +13,7 @@ services:
       - claude:/home/vscode/.claude
       - codex:/home/vscode/.codex
       - vibe:/home/vscode/.vibe
+      - ./workspace/vibe-config.toml:/home/vscode/.vibe/config.toml:ro
       - mise-data:/home/vscode/.local/share/mise
       - mise-state:/home/vscode/.local/state/mise
       - nuget:/home/vscode/.nuget

@@ -51,13 +51,14 @@ COPY ssh_config /etc/ssh/ssh_config.d/10-sandbox-proxy.conf
 COPY mise-system.toml /etc/mise/config.toml
 COPY fnox.toml /etc/fnox/config.toml
 COPY claude-managed-settings.json /etc/claude-code/managed-settings.json
+COPY codex-config.toml /etc/codex/config.toml
 COPY --chmod=755 xdg-open /usr/local/bin/xdg-open
 COPY --chmod=755 cmd.exe /usr/local/bin/cmd.exe
 COPY --chmod=755 sandbox-login /usr/local/bin/sandbox-login
 COPY claude-plugins /opt/sandbox-plugins
 
 # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
-LABEL devcontainer.metadata='[{"postAttachCommand":"sandbox-login"}]'
+LABEL devcontainer.metadata='[{"postAttachCommand":"sandbox-login","customizations":{"vscode":{"extensions":["mistralai.mistral-vibe-code","openai.chatgpt"]}}}]'
 
 RUN install -d -o vscode -g vscode \
         /home/vscode/.claude/projects \
