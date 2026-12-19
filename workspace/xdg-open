@@ -18,7 +18,16 @@ if [ -z "$helper" ]; then
 fi
 
 if [ -z "${VSCODE_IPC_HOOK_CLI:-}" ] || [ ! -S "$VSCODE_IPC_HOOK_CLI" ]; then
-    VSCODE_IPC_HOOK_CLI=$(newest "${XDG_RUNTIME_DIR:-/tmp}"/vscode-ipc-*.sock /tmp/vscode-ipc-*.sock)
+    # Lifecycle commands (postAttachCommand) inherit neither VSCODE_IPC_HOOK_CLI
+    # nor XDG_RUNTIME_DIR, while VS Code puts its socket in /tmp/user/<uid>.
+    VSCODE_IPC_HOOK_CLI=$(newest \
+        "${XDG_RUNTIME_DIR:-/tmp/user/$(id -u)}"/vscode-ipc-*.sock \
+        /tmp/user/"$(id -u)"/vscode-ipc-*.sock \
+        /tmp/vscode-ipc-*.sock)
+    if [ -z "$VSCODE_IPC_HOOK_CLI" ]; then
+        echo "xdg-open : aucun socket IPC de VS Code trouvé" >&2
+        exit 1
+    fi
     export VSCODE_IPC_HOOK_CLI
 fi
 
