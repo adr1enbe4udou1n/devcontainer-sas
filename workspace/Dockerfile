@@ -58,7 +58,39 @@ COPY --chmod=755 sandbox-login /usr/local/bin/sandbox-login
 COPY claude-plugins /opt/sandbox-plugins
 
 # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
-LABEL devcontainer.metadata='[{"postAttachCommand":"sandbox-login","customizations":{"vscode":{"extensions":["mistralai.mistral-vibe-code","openai.chatgpt"]}}}]'
+LABEL devcontainer.metadata='[{ \
+    "postAttachCommand": "sandbox-login", \
+    "customizations": { \
+        "vscode": { \
+            "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat"], \
+            "settings": { \
+                "chat.agentHost.byokModels.enabled": true, \
+                "chat.agentHost.byokModels.directEndpoints.enabled": true \
+            }, \
+            "mcp": { \
+                "servers": { \
+                    "gitea": { \
+                        "type": "stdio", \
+                        "command": "fnox", \
+                        "args": ["exec", "--", "gitea-mcp", "-t", "stdio"], \
+                        "env": {"FNOX_NON_INTERACTIVE": "1"} \
+                    }, \
+                    "sonarqube": { \
+                        "type": "stdio", \
+                        "command": "fnox", \
+                        "args": ["exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"], \
+                        "env": { \
+                            "FNOX_NON_INTERACTIVE": "1", \
+                            "STORAGE_PATH": "/home/vscode/.local/state/sonarqube-mcp", \
+                            "SONARQUBE_READ_ONLY": "true", \
+                            "SONARQUBE_LOG_TO_FILE_DISABLED": "true" \
+                        } \
+                    } \
+                } \
+            } \
+        } \
+    } \
+}]'
 
 RUN install -d -o vscode -g vscode \
         /home/vscode/.claude/projects \

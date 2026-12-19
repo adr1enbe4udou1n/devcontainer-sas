@@ -10,5 +10,7 @@ downloads.claude.ai
 api.openai.com
 chatgpt.com
 auth.openai.com
+openrouter.ai
+.githubcopilot.com
 pypi.org
 files.pythonhosted.org
