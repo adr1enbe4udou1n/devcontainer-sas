@@ -18,8 +18,21 @@ transport = "stdio"
 command = "fnox"
 args = ["exec", "--", "gitea-mcp", "-t", "stdio"]
 
+# Vibe starts stdio servers with a minimal environment (HOME, PATH, USER…) plus
+# this table: repeat what fnox, OpenBao and the proxy need (see compose.yaml,
+# Dockerfile and mise-system.toml).
 [mcp_servers.env]
 FNOX_NON_INTERACTIVE = "1"
+FNOX_CONFIG_DIR = "/etc/fnox"
+FNOX_DAEMON_SOCKET_DIR = "/home/vscode/.cache/fnox-daemon"
+VAULT_ADDR = "https://secrets.okami101.io"
+GITEA_HOST = "https://gitea.okami101.io"
+HTTP_PROXY = "http://proxy:3128"
+HTTPS_PROXY = "http://proxy:3128"
+http_proxy = "http://proxy:3128"
+https_proxy = "http://proxy:3128"
+NO_PROXY = "localhost,127.0.0.1,::1"
+no_proxy = "localhost,127.0.0.1,::1"
 
 [[mcp_servers]]
 name = "sonarqube"
@@ -29,6 +42,17 @@ args = ["exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.j
 
 [mcp_servers.env]
 FNOX_NON_INTERACTIVE = "1"
+FNOX_CONFIG_DIR = "/etc/fnox"
+FNOX_DAEMON_SOCKET_DIR = "/home/vscode/.cache/fnox-daemon"
+VAULT_ADDR = "https://secrets.okami101.io"
+SONARQUBE_URL = "https://sonarqube.okami101.io"
+HTTP_PROXY = "http://proxy:3128"
+HTTPS_PROXY = "http://proxy:3128"
+http_proxy = "http://proxy:3128"
+https_proxy = "http://proxy:3128"
+NO_PROXY = "localhost,127.0.0.1,::1"
+no_proxy = "localhost,127.0.0.1,::1"
+JAVA_TOOL_OPTIONS = "-Dhttp.proxyHost=proxy -Dhttp.proxyPort=3128 -Dhttps.proxyHost=proxy -Dhttps.proxyPort=3128 -Dhttp.nonProxyHosts=localhost|127.0.0.1"
 STORAGE_PATH = "/home/vscode/.local/state/sonarqube-mcp"
 SONARQUBE_READ_ONLY = "true"
 SONARQUBE_LOG_TO_FILE_DISABLED = "true"
