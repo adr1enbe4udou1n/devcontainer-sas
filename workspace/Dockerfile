@@ -55,6 +55,7 @@ COPY codex-config.toml /etc/codex/config.toml
 COPY --chmod=755 xdg-open /usr/local/bin/xdg-open
 COPY --chmod=755 cmd.exe /usr/local/bin/cmd.exe
 COPY --chmod=755 sandbox-login /usr/local/bin/sandbox-login
+COPY --chmod=755 codex-user-config /usr/local/bin/codex-user-config
 COPY claude-plugins /opt/sandbox-plugins
 
 RUN install -d -o vscode -g vscode \

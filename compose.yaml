@@ -6,6 +6,7 @@ services:
         # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
         devcontainer.metadata: |
           [{
+            "postCreateCommand": "codex-user-config",
             "postAttachCommand": "sandbox-login",
             "forwardPorts": [8250],
             "portsAttributes": {
