@@ -1,6 +1,6 @@
 # Sandboxed container behind an allowlist proxy: no approval prompts, no inner sandbox.
 approval_policy = "never"
-# Replaces the legacy sandbox_mode; the VS Code extension only reads this one.
+# Alternative to sandbox_mode (Codex refuses both as overrides); the VS Code extension only reads this one.
 default_permissions = ":danger-full-access"
 
 [mcp_servers.gitea]
