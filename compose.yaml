@@ -14,6 +14,9 @@ services:
       - codex:/home/vscode/.codex
       - vibe:/home/vscode/.vibe
       - ./workspace/vibe-config.toml:/home/vscode/.vibe/config.toml:ro
+      - kilo-config:/home/vscode/.config/kilo
+      - kilo-data:/home/vscode/.local/share/kilo
+      - kilo-accounts:/home/vscode/.local/share/kilo-uts
       - mise-data:/home/vscode/.local/share/mise
       - mise-state:/home/vscode/.local/state/mise
       - nuget:/home/vscode/.nuget
@@ -48,6 +51,9 @@ volumes:
   claude:
   codex:
   vibe:
+  kilo-config:
+  kilo-data:
+  kilo-accounts:
   mise-data:
   mise-state:
   nuget:

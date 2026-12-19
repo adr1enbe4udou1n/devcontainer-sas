@@ -52,24 +52,29 @@ COPY mise-system.toml /etc/mise/config.toml
 COPY fnox.toml /etc/fnox/config.toml
 COPY claude-managed-settings.json /etc/claude-code/managed-settings.json
 COPY codex-config.toml /etc/codex/config.toml
+COPY kilo-config.json /etc/kilo/kilo.json
 COPY --chmod=755 xdg-open /usr/local/bin/xdg-open
 COPY --chmod=755 cmd.exe /usr/local/bin/cmd.exe
 COPY --chmod=755 sandbox-login /usr/local/bin/sandbox-login
 COPY claude-plugins /opt/sandbox-plugins
 
 # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
-LABEL devcontainer.metadata='[{"postAttachCommand":"sandbox-login","customizations":{"vscode":{"extensions":["mistralai.mistral-vibe-code","openai.chatgpt"]}}}]'
+# Kilo's current CLI-based extension is distributed on the prerelease channel.
+LABEL devcontainer.metadata='[{"postAttachCommand":"sandbox-login","customizations":{"vscode":{"extensions":["mistralai.mistral-vibe-code","openai.chatgpt","kilocode.kilo-code@prerelease"]}}}]'
 
 RUN install -d -o vscode -g vscode \
         /home/vscode/.claude/projects \
         /home/vscode/.codex \
         /home/vscode/.vibe \
+        /home/vscode/.config/kilo \
+        /home/vscode/.local/share/kilo \
+        /home/vscode/.local/share/kilo-uts \
         /home/vscode/.local/share/mise \
         /home/vscode/.local/state/mise \
         /home/vscode/.local/state/sonarqube-mcp \
         /home/vscode/.nuget \
         /home/vscode/.agents/skills \
-    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.local /home/vscode/.agents \
+    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.config/kilo /home/vscode/.local /home/vscode/.agents \
     && echo 'eval "$(mise env --shell bash 2>/dev/null)"' > /etc/mise-env.sh \
     && echo 'eval "$(mise activate bash)"' >> /home/vscode/.bashrc \
     && echo 'eval "$(mise activate zsh)"' >> /home/vscode/.zshrc
