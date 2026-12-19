@@ -1,16 +1,5 @@
-active_model = "mistral-5-flash"
 # Sandboxed container behind an allowlist proxy: run every tool without approval prompts.
 default_agent = "auto-approve"
-
-[[models]]
-name = "mistral-5-flash"
-provider = "mistral"
-alias = "mistral-5-flash"
-
-[[models]]
-name = "mistral-5-nano"
-provider = "mistral"
-alias = "mistral-5-nano"
 
 # Vibe gives stdio servers a minimal environment (HOME, PATH, USER…) plus the
 # env table below: sandbox-mcp reloads the container one before fnox.
