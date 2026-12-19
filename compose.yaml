@@ -2,6 +2,44 @@ services:
   workspace:
     build:
       context: ./workspace
+      labels:
+        # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
+        devcontainer.metadata: |
+          [{
+            "postAttachCommand": "sandbox-login",
+            "customizations": {
+              "vscode": {
+                "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat"],
+                "settings": {
+                  "chat.agentHost.byokModels.enabled": true,
+                  "chat.agentHost.byokModels.directEndpoints.enabled": true
+                },
+                "mcp": {
+                  "servers": {
+                    "gitea": {
+                      "type": "stdio",
+                      "command": "fnox",
+                      "args": ["exec", "--", "gitea-mcp", "-t", "stdio"],
+                      "env": {
+                        "FNOX_NON_INTERACTIVE": "1"
+                      }
+                    },
+                    "sonarqube": {
+                      "type": "stdio",
+                      "command": "fnox",
+                      "args": ["exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"],
+                      "env": {
+                        "FNOX_NON_INTERACTIVE": "1",
+                        "STORAGE_PATH": "/home/vscode/.local/state/sonarqube-mcp",
+                        "SONARQUBE_READ_ONLY": "true",
+                        "SONARQUBE_LOG_TO_FILE_DISABLED": "true"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }]
     command: sleep infinity
     depends_on:
       - proxy

@@ -22,11 +22,11 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && rm -f /etc/sudoers.d/vscode \
     && case "$TARGETARCH" in \
-        amd64) mise_arch=x64; mise_sha256="$MISE_SHA256_X64"; \
-               gitea_mcp_arch=x86_64; gitea_mcp_sha256="$GITEA_MCP_SHA256_X64" ;; \
-        arm64) mise_arch=arm64; mise_sha256="$MISE_SHA256_ARM64"; \
-               gitea_mcp_arch=arm64; gitea_mcp_sha256="$GITEA_MCP_SHA256_ARM64" ;; \
-        *) echo "Architecture non prise en charge : $TARGETARCH" >&2; exit 1 ;; \
+    amd64) mise_arch=x64; mise_sha256="$MISE_SHA256_X64"; \
+    gitea_mcp_arch=x86_64; gitea_mcp_sha256="$GITEA_MCP_SHA256_X64" ;; \
+    arm64) mise_arch=arm64; mise_sha256="$MISE_SHA256_ARM64"; \
+    gitea_mcp_arch=arm64; gitea_mcp_sha256="$GITEA_MCP_SHA256_ARM64" ;; \
+    *) echo "Architecture non prise en charge : $TARGETARCH" >&2; exit 1 ;; \
     esac \
     && install -d -o vscode -g vscode /opt/mise/bin \
     && curl -fsSL -o /opt/mise/bin/mise "https://github.com/jdx/mise/releases/download/v${MISE_VERSION}/mise-v${MISE_VERSION}-linux-${mise_arch}" \
@@ -57,34 +57,16 @@ COPY --chmod=755 cmd.exe /usr/local/bin/cmd.exe
 COPY --chmod=755 sandbox-login /usr/local/bin/sandbox-login
 COPY claude-plugins /opt/sandbox-plugins
 
-# postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
-LABEL devcontainer.metadata='[{ \
-    "postAttachCommand": "sandbox-login", \
-    "customizations": { \
-        "vscode": { \
-            "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat"], \
-            "settings": { \
-                "chat.agentHost.byokModels.enabled": true, \
-                "chat.agentHost.byokModels.directEndpoints.enabled": true \
-            } \
-        } \
-    } \
-}]'
-
 RUN install -d -o vscode -g vscode \
-        /home/vscode/.claude/projects \
-        /home/vscode/.codex \
-        /home/vscode/.vibe \
-        /home/vscode/.vscode-server/data/User \
-        /home/vscode/.local/share/mise \
-        /home/vscode/.local/state/mise \
-        /home/vscode/.local/state/sonarqube-mcp \
-        /home/vscode/.nuget \
-        /home/vscode/.agents/skills \
+    /home/vscode/.claude/projects \
+    /home/vscode/.codex \
+    /home/vscode/.vibe \
+    /home/vscode/.local/share/mise \
+    /home/vscode/.local/state/mise \
+    /home/vscode/.local/state/sonarqube-mcp \
+    /home/vscode/.nuget \
+    /home/vscode/.agents/skills \
     && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.vscode-server /home/vscode/.local /home/vscode/.agents \
     && echo 'eval "$(mise env --shell bash 2>/dev/null)"' > /etc/mise-env.sh \
     && echo 'eval "$(mise activate bash)"' >> /home/vscode/.bashrc \
     && echo 'eval "$(mise activate zsh)"' >> /home/vscode/.zshrc
-
-# Native remote-user MCP configuration for VS Code Server.
-COPY --chown=vscode:vscode vscode-mcp.json /home/vscode/.vscode-server/data/User/mcp.json
