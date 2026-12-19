@@ -12,7 +12,8 @@ services:
                 "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat"],
                 "settings": {
                   "chat.agentHost.byokModels.enabled": true,
-                  "chat.agentHost.byokModels.directEndpoints.enabled": true
+                  "chat.agentHost.byokModels.directEndpoints.enabled": true,
+                  "chat.tools.global.autoApprove": true
                 }
               }
             }
@@ -31,6 +32,7 @@ services:
       - ./workspace/vibe-config.toml:/home/vscode/.vibe/config.toml:ro
       - copilot:/home/vscode/.copilot
       - ./workspace/copilot-mcp-config.json:/home/vscode/.copilot/mcp-config.json:ro
+      - ./workspace/copilot-settings.json:/home/vscode/.copilot/settings.json:ro
       - mise-data:/home/vscode/.local/share/mise
       - mise-state:/home/vscode/.local/state/mise
       - nuget:/home/vscode/.nuget

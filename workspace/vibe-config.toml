@@ -1,4 +1,6 @@
 active_model = "mistral-5-flash"
+# Sandboxed container behind an allowlist proxy: run every tool without approval prompts.
+default_agent = "auto-approve"
 
 [[models]]
 name = "mistral-5-flash"

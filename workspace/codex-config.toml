@@ -1,3 +1,7 @@
+# Sandboxed container behind an allowlist proxy: no approval prompts, no inner sandbox.
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
 [mcp_servers.gitea]
 command = "fnox"
 args = ["exec", "--", "gitea-mcp", "-t", "stdio"]

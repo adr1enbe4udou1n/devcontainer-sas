@@ -3,8 +3,10 @@
     "enabled": false
   },
   "permissions": {
+    "defaultMode": "bypassPermissions",
     "allow": ["Bash"]
   },
+  "skipDangerousModePermissionPrompt": true,
   "extraKnownMarketplaces": {
     "sandbox": {
       "source": {
