@@ -7,6 +7,10 @@ services:
         devcontainer.metadata: |
           [{
             "postAttachCommand": "sandbox-login",
+            "forwardPorts": [8250],
+            "portsAttributes": {
+              "8250": { "label": "Callback OIDC OpenBao", "onAutoForward": "silent", "requireLocalPort": true }
+            },
             "customizations": {
               "vscode": {
                 "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat"],
