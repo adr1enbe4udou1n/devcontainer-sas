@@ -1,6 +1,7 @@
 api.mistral.ai
 console.mistral.ai
 chat.mistral.ai
+experiments.mistral.services
 api.anthropic.com
 claude.ai
 platform.claude.com
