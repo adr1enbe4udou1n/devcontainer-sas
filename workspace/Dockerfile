@@ -66,7 +66,8 @@ RUN install -d -o vscode -g vscode \
     /home/vscode/.local/state/sonarqube-mcp \
     /home/vscode/.nuget \
     /home/vscode/.agents/skills \
-    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.local /home/vscode/.agents \
+    /home/vscode/.copilot \
+    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.local /home/vscode/.agents /home/vscode/.copilot \
     && echo 'eval "$(mise env --shell bash 2>/dev/null)"' > /etc/mise-env.sh \
     && echo 'eval "$(mise activate bash)"' >> /home/vscode/.bashrc \
     && echo 'eval "$(mise activate zsh)"' >> /home/vscode/.zshrc

@@ -13,29 +13,6 @@ services:
                 "settings": {
                   "chat.agentHost.byokModels.enabled": true,
                   "chat.agentHost.byokModels.directEndpoints.enabled": true
-                },
-                "mcp": {
-                  "servers": {
-                    "gitea": {
-                      "type": "stdio",
-                      "command": "fnox",
-                      "args": ["exec", "--", "gitea-mcp", "-t", "stdio"],
-                      "env": {
-                        "FNOX_NON_INTERACTIVE": "1"
-                      }
-                    },
-                    "sonarqube": {
-                      "type": "stdio",
-                      "command": "fnox",
-                      "args": ["exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"],
-                      "env": {
-                        "FNOX_NON_INTERACTIVE": "1",
-                        "STORAGE_PATH": "/home/vscode/.local/state/sonarqube-mcp",
-                        "SONARQUBE_READ_ONLY": "true",
-                        "SONARQUBE_LOG_TO_FILE_DISABLED": "true"
-                      }
-                    }
-                  }
                 }
               }
             }
@@ -52,6 +29,8 @@ services:
       - codex:/home/vscode/.codex
       - vibe:/home/vscode/.vibe
       - ./workspace/vibe-config.toml:/home/vscode/.vibe/config.toml:ro
+      - copilot:/home/vscode/.copilot
+      - ./workspace/copilot-mcp-config.json:/home/vscode/.copilot/mcp-config.json:ro
       - mise-data:/home/vscode/.local/share/mise
       - mise-state:/home/vscode/.local/state/mise
       - nuget:/home/vscode/.nuget
@@ -86,6 +65,7 @@ volumes:
   claude:
   codex:
   vibe:
+  copilot:
   mise-data:
   mise-state:
   nuget:
