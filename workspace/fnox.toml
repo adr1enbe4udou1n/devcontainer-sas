@@ -4,7 +4,7 @@ enabled = true
 [providers.openbao]
 type = "vault"
 path = "kv/ci"
-credential_command = "bao login -method=oidc -field=token -no-store"
+credential_command = "bao print token"
 
 [secrets.GITEA_ACCESS_TOKEN]
 provider = "openbao"

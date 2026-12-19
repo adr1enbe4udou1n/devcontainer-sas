@@ -1,13 +1,15 @@
 #!/bin/sh
-# Single OIDC login to OpenBao at attach time: fills the fnox daemon cache,
-# which the MCP servers (started with FNOX_NON_INTERACTIVE=1) then read
-# without opening a browser of their own.
+# Single OIDC login to OpenBao at attach time. The token is stored by bao
+# (~/.vault-token), so the bao CLI is logged in too; fnox reads it through
+# `bao print token` (see fnox.toml) and caches the secrets in its daemon,
+# which the MCP servers (started with FNOX_NON_INTERACTIVE=1) then read.
 set -eu
 
-if fnox --non-interactive exec -- true 2>/dev/null; then
-    echo "sandbox-login : secrets déjà en cache"
-    exit 0
+if bao token lookup >/dev/null 2>&1; then
+    echo "sandbox-login : token OpenBao valide"
+else
+    echo "sandbox-login : connexion OIDC à OpenBao…"
+    bao login -method=oidc >/dev/null
 fi
 
-echo "sandbox-login : connexion OIDC à OpenBao…"
 exec fnox exec -- true
