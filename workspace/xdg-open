@@ -9,26 +9,43 @@ newest() {
     ls -t "$@" 2>/dev/null | head -n 1
 }
 
-helper=$(newest \
-    "$HOME"/.vscode-server/cli/servers/*/server/bin/helpers/browser.sh \
-    "$HOME"/.vscode-server/bin/*/bin/helpers/browser.sh)
-if [ -z "$helper" ]; then
-    echo "xdg-open : aucun helper navigateur de VS Code trouvé" >&2
-    exit 1
-fi
+find_helper() {
+    newest \
+        "$HOME"/.vscode-server/cli/servers/*/server/bin/helpers/browser.sh \
+        "$HOME"/.vscode-server/bin/*/bin/helpers/browser.sh
+}
 
-if [ -z "${VSCODE_IPC_HOOK_CLI:-}" ] || [ ! -S "$VSCODE_IPC_HOOK_CLI" ]; then
-    # Lifecycle commands (postAttachCommand) inherit neither VSCODE_IPC_HOOK_CLI
-    # nor XDG_RUNTIME_DIR, while VS Code puts its socket in /tmp/user/<uid>.
-    VSCODE_IPC_HOOK_CLI=$(newest \
+# Lifecycle commands (postAttachCommand) inherit neither VSCODE_IPC_HOOK_CLI
+# nor XDG_RUNTIME_DIR, while VS Code puts its socket in /tmp/user/<uid>.
+find_socket() {
+    newest \
         "${XDG_RUNTIME_DIR:-/tmp/user/$(id -u)}"/vscode-ipc-*.sock \
         /tmp/user/"$(id -u)"/vscode-ipc-*.sock \
-        /tmp/vscode-ipc-*.sock)
-    if [ -z "$VSCODE_IPC_HOOK_CLI" ]; then
-        echo "xdg-open : aucun socket IPC de VS Code trouvé" >&2
+        /tmp/vscode-ipc-*.sock
+}
+
+# At attach time VS Code may create its IPC socket a moment after
+# postAttachCommand has started: wait for it rather than give up.
+tries=30
+while :; do
+    helper=$(find_helper)
+    if [ -n "${VSCODE_IPC_HOOK_CLI:-}" ] && [ -S "$VSCODE_IPC_HOOK_CLI" ]; then
+        socket=$VSCODE_IPC_HOOK_CLI
+    else
+        socket=$(find_socket)
+    fi
+    if [ -n "$helper" ] && [ -n "$socket" ]; then
+        break
+    fi
+    tries=$((tries - 1))
+    if [ "$tries" -le 0 ]; then
+        [ -n "$helper" ] || echo "xdg-open : aucun helper navigateur de VS Code trouvé" >&2
+        [ -n "$socket" ] || echo "xdg-open : aucun socket IPC de VS Code trouvé" >&2
         exit 1
     fi
-    export VSCODE_IPC_HOOK_CLI
-fi
+    sleep 1
+done
 
+VSCODE_IPC_HOOK_CLI=$socket
+export VSCODE_IPC_HOOK_CLI
 exec "$helper" "$@"
