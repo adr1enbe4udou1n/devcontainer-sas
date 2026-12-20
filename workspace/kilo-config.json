@@ -1,0 +1,39 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+  "autoupdate": false,
+  "permission": {
+    "edit": "allow",
+    "bash": "allow",
+    "webfetch": "allow"
+  },
+  "provider": {
+    "openrouter": {
+      "options": {
+        "apiKey": "{file:/home/vscode/.local/share/sandbox-secrets/openrouter-api-key}"
+      }
+    }
+  },
+  "mcp": {
+    "gitea": {
+      "type": "local",
+      "command": ["fnox", "exec", "--", "gitea-mcp", "-t", "stdio"],
+      "environment": {
+        "FNOX_NON_INTERACTIVE": "1"
+      },
+      "enabled": true
+    },
+    "sonarqube": {
+      "type": "local",
+      "command": ["fnox", "exec", "--", "java", "-jar", "/opt/sonarqube-mcp/sonarqube-mcp-server.jar"],
+      "environment": {
+        "FNOX_NON_INTERACTIVE": "1",
+        "STORAGE_PATH": "/home/vscode/.local/state/sonarqube-mcp",
+        "SONARQUBE_READ_ONLY": "true",
+        "SONARQUBE_LOG_TO_FILE_DISABLED": "true"
+      },
+      "enabled": true,
+      "timeout": 60000
+    }
+  }
+}

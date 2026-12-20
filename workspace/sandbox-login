@@ -12,4 +12,15 @@ else
     bao login -method=oidc >/dev/null
 fi
 
-exec fnox exec -- true
+fnox exec -- true
+
+# Kilo only reads its OpenRouter key from a file ({file:} in kilo.json).
+# Written atomically: Kilo rejects its config if the file is missing.
+key_file=/home/vscode/.local/share/sandbox-secrets/openrouter-api-key
+umask 077
+if fnox get OPENROUTER_API_KEY > "$key_file.tmp"; then
+    mv "$key_file.tmp" "$key_file"
+else
+    rm -f "$key_file.tmp"
+    echo "sandbox-login : clé OpenRouter indisponible pour Kilo" >&2
+fi

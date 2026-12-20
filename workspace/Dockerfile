@@ -57,6 +57,7 @@ COPY --chmod=755 sandbox-mcp /usr/local/bin/sandbox-mcp
 COPY sandbox.env /etc/sandbox.env
 COPY claude-plugins /opt/sandbox-plugins
 
+# Kilo rejects its whole config if a {file:} target is missing: an empty OpenRouter key until sandbox-login fills it.
 RUN install -d -o vscode -g vscode \
     /home/vscode/.claude/projects \
     /home/vscode/.codex \
@@ -67,7 +68,11 @@ RUN install -d -o vscode -g vscode \
     /home/vscode/.nuget \
     /home/vscode/.agents/skills \
     /home/vscode/.copilot \
-    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.local /home/vscode/.agents /home/vscode/.copilot \
+    /home/vscode/.config/kilo \
+    /home/vscode/.local/share/kilo \
+    && install -d -m 700 /home/vscode/.local/share/sandbox-secrets \
+    && install -m 600 /dev/null /home/vscode/.local/share/sandbox-secrets/openrouter-api-key \
+    && chown -R vscode:vscode /home/vscode/.claude /home/vscode/.config /home/vscode/.local /home/vscode/.agents /home/vscode/.copilot \
     && echo 'eval "$(mise env --shell bash 2>/dev/null)"' > /etc/mise-env.sh \
     && echo 'eval "$(mise activate bash)"' >> /home/vscode/.bashrc \
     && echo 'eval "$(mise activate zsh)"' >> /home/vscode/.zshrc

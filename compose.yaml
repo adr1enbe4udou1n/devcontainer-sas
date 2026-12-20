@@ -13,7 +13,7 @@ services:
             },
             "customizations": {
               "vscode": {
-                "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat"],
+                "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat", "kilocode.kilo-code"],
                 "settings": {
                   "chat.agentHost.byokModels.enabled": true,
                   "chat.agentHost.byokModels.directEndpoints.enabled": true,
@@ -39,6 +39,10 @@ services:
       - ./workspace/copilot-settings.json:/home/vscode/.copilot/settings.json:ro
       # BYOK models: the key is read from fnox (apiKeyCommand); providers.json does not expand env vars.
       - ./workspace/copilot-providers.json:/home/vscode/.copilot/providers.json:ro
+      - ./workspace/kilo-config.json:/home/vscode/.config/kilo/kilo.json:ro
+      - kilo-data:/home/vscode/.local/share/kilo
+      # Secrets written by sandbox-login for tools that only read a file (Kilo: {file:} in kilo.json).
+      - sandbox-secrets:/home/vscode/.local/share/sandbox-secrets
       - mise-data:/home/vscode/.local/share/mise
       - mise-state:/home/vscode/.local/state/mise
       - nuget:/home/vscode/.nuget
@@ -65,6 +69,8 @@ volumes:
   codex:
   vibe:
   copilot:
+  kilo-data:
+  sandbox-secrets:
   mise-data:
   mise-state:
   nuget:
