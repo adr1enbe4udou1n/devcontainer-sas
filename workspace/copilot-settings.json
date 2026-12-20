@@ -1,3 +1,4 @@
 {
-  "defaultPermissionMode": "allow-all"
+  "defaultPermissionMode": "allow-all",
+  "model": "openrouter/deepseek-v4.1-flash"
 }
