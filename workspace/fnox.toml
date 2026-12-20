@@ -1,15 +1,18 @@
+default_provider = "openbao"
+
 [daemon]
 enabled = true
 
 [providers.openbao]
 type = "vault"
-path = "kv/ci"
+path = "kv"
 credential_command = "bao print token"
 
 [secrets.GITEA_ACCESS_TOKEN]
-provider = "openbao"
-value = "gitea#token"
+value = "ci/gitea#token"
 
 [secrets.SONARQUBE_TOKEN]
-provider = "openbao"
-value = "sonar#token"
+value = "ci/sonar#token"
+
+[secrets.OPENROUTER_API_KEY]
+value = "ai/openrouter#token"

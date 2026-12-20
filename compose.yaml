@@ -37,6 +37,8 @@ services:
       - copilot:/home/vscode/.copilot
       - ./workspace/copilot-mcp-config.json:/home/vscode/.copilot/mcp-config.json:ro
       - ./workspace/copilot-settings.json:/home/vscode/.copilot/settings.json:ro
+      # BYOK models: the key is read from fnox (apiKeyCommand); providers.json does not expand env vars.
+      - ./workspace/copilot-providers.json:/home/vscode/.copilot/providers.json:ro
       - mise-data:/home/vscode/.local/share/mise
       - mise-state:/home/vscode/.local/state/mise
       - nuget:/home/vscode/.nuget
