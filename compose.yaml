@@ -10,9 +10,12 @@ services:
         #         - ${HOME}/.config/devcontainers/sas/profiles/claude.env
         #         - ${HOME}/.config/devcontainers/sas/profiles/dotnet.env
         # Each profile sets its own EXT_* variable, with a leading comma.
+        # This label replaces the one generated from the project's devcontainer.json: its lifecycle commands
+        # and customizations are ignored, so postCreateCommand (installs bao and fnox) has to be set here.
         # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
         devcontainer.metadata: |
           [{
+            "postCreateCommand": "mise install",
             "postAttachCommand": "sandbox-login",
             "forwardPorts": [8250],
             "portsAttributes": {
