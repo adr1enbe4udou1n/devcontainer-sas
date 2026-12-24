@@ -3,6 +3,13 @@ services:
     build:
       context: ./workspace
       labels:
+        # Extensions: the common ones, plus the profiles a project loads (they add up) through its include:
+        #   include:
+        #     - path: ${HOME}/.config/devcontainers/sas/compose.yaml
+        #       env_file:
+        #         - ${HOME}/.config/devcontainers/sas/profiles/claude.env
+        #         - ${HOME}/.config/devcontainers/sas/profiles/dotnet.env
+        # Each profile sets its own EXT_* variable, with a leading comma.
         # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
         devcontainer.metadata: |
           [{
@@ -13,7 +20,17 @@ services:
             },
             "customizations": {
               "vscode": {
-                "extensions": ["mistralai.mistral-vibe-code", "openai.chatgpt", "github.copilot-chat", "kilocode.kilo-code"],
+                "extensions": [
+                  "sonarsource.sonarlint-vscode",
+                  "jacobpfeifer.pfeifer-hurl",
+                  "redocly.openapi-vs-code",
+                  "redhat.vscode-yaml",
+                  "hverlin.mise-vscode",
+                  "tombi-toml.tombi",
+                  "editorconfig.editorconfig",
+                  "ms-azuretools.vscode-containers"
+                  ${EXT_CLAUDE:-}${EXT_CODEX:-}${EXT_KILOCODE:-}${EXT_VIBE:-}${EXT_DOTNET:-}
+                ],
                 "settings": {
                   "chat.agentHost.byokModels.enabled": true,
                   "chat.agentHost.byokModels.directEndpoints.enabled": true,
