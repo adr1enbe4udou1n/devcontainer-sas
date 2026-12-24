@@ -29,3 +29,4 @@ marketplace.visualstudio.com
 .gallerycdn.vsassets.io
 .vscode-cdn.net
 update.code.visualstudio.com
+binaries.sonarsource.com

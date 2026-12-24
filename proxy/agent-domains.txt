@@ -13,6 +13,7 @@ api.openai.com
 chatgpt.com
 auth.openai.com
 openrouter.ai
+api.kilo.ai
 .githubcopilot.com
 pypi.org
 files.pythonhosted.org
