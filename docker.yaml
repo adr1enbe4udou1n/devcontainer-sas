@@ -1,0 +1,38 @@
+# Optional Docker daemon, replaces the docker-in-docker feature. Load it after compose.yaml in the project's include:
+#   include:
+#     - path:
+#         - ${HOME}/.config/devcontainers/sas/compose.yaml
+#         - ${HOME}/.config/devcontainers/sas/docker.yaml
+# devcontainer.json must not set runServices (or must list "docker" in it): nothing depends on this service.
+#
+# The daemon is privileged: whoever controls it (agents included) can potentially reach the host.
+services:
+  workspace:
+    environment:
+      DOCKER_HOST: unix:///run/dind/docker.sock
+      # Path of the socket as seen by the daemon, mounted by Testcontainers in its Ryuk container.
+      TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: /var/run/docker.sock
+    volumes:
+      - docker-socket:/run/dind
+
+  docker:
+    image: docker:29.10.2-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
+    privileged: true
+    # Explicit dockerd: without it, the entrypoint also listens on TCP. 1000 is the vscode group.
+    command:
+      - dockerd
+      - --host=unix:///var/run/docker.sock
+      - --host=unix:///run/dind/docker.sock
+      - --group=1000
+    # Same network as the workspace: published ports are on its localhost, and pulls go through the proxy.
+    network_mode: service:workspace
+    # Same mounts as the workspace (project folder included): bind mounts resolve to the same paths.
+    volumes_from:
+      - workspace
+    volumes:
+      - docker-data:/var/lib/docker
+    env_file: ./workspace/etc/sandbox.env
+
+volumes:
+  docker-socket:
+  docker-data:

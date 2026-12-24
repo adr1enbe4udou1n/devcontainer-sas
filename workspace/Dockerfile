@@ -2,6 +2,7 @@
 FROM jdxcode/mise:2026.12.16-debian@sha256:dec4e9f65533b5d5c5ade66799c8fdb88cc338e781d28cef3322f345b6925e9a AS mise
 FROM gitea/gitea-mcp-server:1.14.0@sha256:56c682920265fd5edec3c8ea46bf8a6e30afe13084159f5a2c5a8f0f46874dc5 AS gitea-mcp
 FROM sonarsource/sonarqube-mcp:1.35.0.6306@sha256:1268cc67f0f435c15499906dc912f3af740727f0c29661ec561bbff202d3e9c0 AS sonarqube-mcp
+FROM docker:29.10.2-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439 AS docker-cli
 
 FROM mcr.microsoft.com/devcontainers/base:2.2.7-trixie@sha256:41ff7ce12ec45f2704f27a6e091831186ad922ec8112e6339425bfefdf5a70f9
 
@@ -19,6 +20,9 @@ RUN apt-get update \
 COPY --from=mise --chown=root:root --chmod=755 /usr/local/bin/mise /usr/local/bin/mise
 COPY --from=gitea-mcp --chown=root:root --chmod=755 /app/gitea-mcp /usr/local/bin/gitea-mcp
 COPY --from=sonarqube-mcp --chown=root:root --chmod=644 /app/sonarqube-mcp-server.jar /opt/sonarqube-mcp/sonarqube-mcp-server.jar
+# Client only: the daemon is the docker service of docker.yaml.
+COPY --from=docker-cli --chown=root:root --chmod=755 /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=docker-cli --chown=root:root --chmod=755 /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
 
 COPY etc/ssh_config /etc/ssh/ssh_config.d/10-sandbox-proxy.conf
 COPY etc/mise-system.toml /etc/mise/config.toml
