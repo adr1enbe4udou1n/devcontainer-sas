@@ -12,12 +12,13 @@ services:
         # Each profile sets its own EXT_* variable, with a leading comma.
         # This label replaces the one generated from the project's devcontainer.json: its lifecycle commands
         # and customizations are ignored, so postCreateCommand (installs bao and fnox) has to be set here.
+        # No forwardPorts for 8250: every open window would hold the local port. VS Code forwards it when
+        # xdg-open opens the login URL (localhost redirect_uri in its query).
         # postAttach rather than postStart: the VS Code browser helper used by xdg-open only exists once VS Code is attached.
         devcontainer.metadata: |
           [{
             "postCreateCommand": "mise install",
             "postAttachCommand": "sandbox-login",
-            "forwardPorts": [8250],
             "portsAttributes": {
               "8250": { "label": "Callback OIDC OpenBao", "onAutoForward": "silent", "requireLocalPort": true }
             },
