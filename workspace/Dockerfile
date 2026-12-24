@@ -1,14 +1,15 @@
 FROM mcr.microsoft.com/devcontainers/base:2.2.7-trixie
 
 ARG TARGETARCH
-# renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=2026.12.13
-ARG MISE_SHA256_X64=5f60bd854e7d8c8d48554dd4e15e10d62225755413b1e8fd3a08eebff482acdf
-ARG MISE_SHA256_ARM64=cd01b6306bb8e9fc9d5620b8ef9715b48462e1d7e064b65a1bf0f32e3368535f
-# renovate: datasource=gitea-releases depName=gitea/gitea-mcp registryUrl=https://gitea.com
+# renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
+ARG MISE_VERSION=2026.12.16
+ARG MISE_SHA256_X64=18b1203efc742337a38bac69d0ad0e083ac1209c1f0f5ba63d69cce79d5cc3c5
+ARG MISE_SHA256_ARM64=2080b1cbac90a3a6304233138ef5387229c03da188a063cc1aa3ff02b532ce2f
+# renovate: datasource=gitea-releases depName=gitea/gitea-mcp extractVersion=^v(?<version>.+)$ registryUrl=https://gitea.com
 ARG GITEA_MCP_VERSION=1.14.0
 ARG GITEA_MCP_SHA256_X64=38936d2c533e956caa70e986c3698f4923c57bde4c12c5b1aff59e30d3943656
 ARG GITEA_MCP_SHA256_ARM64=5824a129377fa1ef683d399c86b7126d1cf0a444eedc46fe6509381e0b149382
+# renovate: datasource=github-releases depName=SonarSource/sonarqube-mcp-server versioning=loose
 ARG SONARQUBE_MCP_VERSION=1.35.0.6306
 ARG SONARQUBE_MCP_SHA256=d07b04106c89643d7f35415af669108017713753b079c423c7fcb2864e04ba06
 
