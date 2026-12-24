@@ -12,6 +12,9 @@ else
     bao login -method=oidc role=sandbox >/dev/null
 fi
 
+# A running fnox daemon keeps the token it started with: restart it, or the MCP
+# servers get a 403 when it was started before this login (expired or revoked token).
+fnox daemon stop >/dev/null 2>&1 || true
 fnox exec -- true
 
 # Kilo only reads its OpenRouter key from a file ({file:} in kilo.json).
