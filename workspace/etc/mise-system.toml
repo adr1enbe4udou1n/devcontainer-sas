@@ -1,5 +1,4 @@
 [settings]
-self_update.auto = true
 trusted_config_paths = ["/workspaces"]
 
 [tools]
