@@ -1,8 +1,5 @@
 default_provider = "openbao"
 
-[daemon]
-enabled = true
-
 [providers.openbao]
 type = "vault"
 path = "kv"

@@ -1,8 +1,7 @@
 #!/bin/sh
 # Single OIDC login to OpenBao at attach time. The token is stored by bao
 # (~/.vault-token), so the bao CLI is logged in too; fnox reads it through
-# `bao print token` (see fnox.toml) and caches the secrets in its daemon,
-# which the MCP servers (started with FNOX_NON_INTERACTIVE=1) then read.
+# `bao print token` (see fnox.toml) each time an MCP server starts.
 set -eu
 
 if bao token lookup >/dev/null 2>&1; then
@@ -12,9 +11,7 @@ else
     bao login -method=oidc role=sandbox >/dev/null
 fi
 
-# A running fnox daemon keeps the token it started with: restart it, or the MCP
-# servers get a 403 when it was started before this login (expired or revoked token).
-fnox daemon stop >/dev/null 2>&1 || true
+# Only to show the fnox warnings at attach time if a secret cannot be read (it does not fail).
 fnox exec -- true
 
 # Kilo only reads its OpenRouter key from a file ({file:} in kilo.json).
