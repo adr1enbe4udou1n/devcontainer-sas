@@ -9,7 +9,7 @@ if bao token lookup >/dev/null 2>&1; then
     echo "sandbox-login : token OpenBao valide"
 else
     echo "sandbox-login : connexion OIDC à OpenBao…"
-    bao login -method=oidc >/dev/null
+    bao login -method=oidc role=sandbox >/dev/null
 fi
 
 fnox exec -- true
