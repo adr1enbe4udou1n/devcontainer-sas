@@ -45,17 +45,17 @@ RUN apt-get update \
     && echo "${SONARQUBE_MCP_SHA256}  /opt/sonarqube-mcp/sonarqube-mcp-server.jar" | sha256sum -c - \
     && chmod 644 /opt/sonarqube-mcp/sonarqube-mcp-server.jar
 
-COPY ssh_config /etc/ssh/ssh_config.d/10-sandbox-proxy.conf
-COPY mise-system.toml /etc/mise/config.toml
-COPY fnox.toml /etc/fnox/config.toml
-COPY claude-managed-settings.json /etc/claude-code/managed-settings.json
-COPY codex-config.toml /etc/codex/config.toml
-COPY --chmod=755 xdg-open /usr/local/bin/xdg-open
-COPY --chmod=755 cmd.exe /usr/local/bin/cmd.exe
-COPY --chmod=755 sandbox-login /usr/local/bin/sandbox-login
-COPY --chmod=755 sandbox-mcp /usr/local/bin/sandbox-mcp
-COPY sandbox.env /etc/sandbox.env
-COPY claude-plugins /opt/sandbox-plugins
+COPY etc/ssh_config /etc/ssh/ssh_config.d/10-sandbox-proxy.conf
+COPY etc/mise-system.toml /etc/mise/config.toml
+COPY etc/fnox.toml /etc/fnox/config.toml
+COPY agents/claude/managed-settings.json /etc/claude-code/managed-settings.json
+COPY agents/codex/config.toml /etc/codex/config.toml
+COPY --chmod=755 bin/xdg-open /usr/local/bin/xdg-open
+COPY --chmod=755 bin/cmd.exe /usr/local/bin/cmd.exe
+COPY --chmod=755 bin/sandbox-login /usr/local/bin/sandbox-login
+COPY --chmod=755 bin/sandbox-mcp /usr/local/bin/sandbox-mcp
+COPY etc/sandbox.env /etc/sandbox.env
+COPY agents/claude/plugins /opt/sandbox-plugins
 
 # Kilo rejects its whole config if a {file:} target is missing: an empty OpenRouter key until sandbox-login fills it.
 RUN install -d -o vscode -g vscode \

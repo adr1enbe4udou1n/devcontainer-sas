@@ -54,13 +54,13 @@ services:
       - claude:/home/vscode/.claude
       - codex:/home/vscode/.codex
       - vibe:/home/vscode/.vibe
-      - ./workspace/vibe-config.toml:/home/vscode/.vibe/config.toml:ro
+      - ./workspace/agents/vibe/config.toml:/home/vscode/.vibe/config.toml:ro
       - copilot:/home/vscode/.copilot
-      - ./workspace/copilot-mcp-config.json:/home/vscode/.copilot/mcp-config.json:ro
-      - ./workspace/copilot-settings.json:/home/vscode/.copilot/settings.json:ro
+      - ./workspace/agents/copilot/mcp-config.json:/home/vscode/.copilot/mcp-config.json:ro
+      - ./workspace/agents/copilot/settings.json:/home/vscode/.copilot/settings.json:ro
       # BYOK models: the key is read from fnox (apiKeyCommand); providers.json does not expand env vars.
-      - ./workspace/copilot-providers.json:/home/vscode/.copilot/providers.json:ro
-      - ./workspace/kilo-config.json:/home/vscode/.config/kilo/kilo.json:ro
+      - ./workspace/agents/copilot/providers.json:/home/vscode/.copilot/providers.json:ro
+      - ./workspace/agents/kilo/config.json:/home/vscode/.config/kilo/kilo.json:ro
       - kilo-data:/home/vscode/.local/share/kilo
       # Secrets written by sandbox-login for tools that only read a file (Kilo: {file:} in kilo.json).
       - sandbox-secrets:/home/vscode/.local/share/sandbox-secrets
@@ -68,7 +68,7 @@ services:
       - mise-state:/home/vscode/.local/state/mise
       - nuget:/home/vscode/.nuget
     # Proxy and fnox settings: shared with sandbox-mcp (Vibe MCP servers).
-    env_file: ./workspace/sandbox.env
+    env_file: ./workspace/etc/sandbox.env
     environment:
       SSH_AUTH_SOCK: /run/ssh-agent/agent.sock
       CLAUDE_CONFIG_DIR: /home/vscode/.claude
