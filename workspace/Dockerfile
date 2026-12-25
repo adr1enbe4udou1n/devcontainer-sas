@@ -1,5 +1,5 @@
 # Tools copied from their official images: Renovate updates the tag and the digest together.
-FROM jdxcode/mise:2026.12.16-debian@sha256:dec4e9f65533b5d5c5ade66799c8fdb88cc338e781d28cef3322f345b6925e9a AS mise
+FROM jdxcode/mise:2026.12.18-debian@sha256:be3c27c4f603c8bba9a4ab09ab9d6d1ed98ec06133f20c53ced9de7d54ffca30 AS mise
 FROM gitea/gitea-mcp-server:1.14.0@sha256:56c682920265fd5edec3c8ea46bf8a6e30afe13084159f5a2c5a8f0f46874dc5 AS gitea-mcp
 FROM sonarsource/sonarqube-mcp:1.35.0.6306@sha256:1268cc67f0f435c15499906dc912f3af740727f0c29661ec561bbff202d3e9c0 AS sonarqube-mcp
 FROM docker:29.10.2-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439 AS docker-cli
