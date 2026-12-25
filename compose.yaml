@@ -9,7 +9,7 @@ services:
         #       env_file:
         #         - ${HOME}/.config/devcontainers/sas/profiles/claude.env
         #         - ${HOME}/.config/devcontainers/sas/profiles/dotnet.env
-        # Each profile sets its own EXT_* variable, with a leading comma.
+        # Each profile sets its own EXT_* variable to one extension ID; the comma and quotes are added below.
         # This label replaces the one generated from the project's devcontainer.json: its lifecycle commands
         # and customizations are ignored, so postCreateCommand (installs bao and fnox) has to be set here.
         # No forwardPorts for 8250: every open window would hold the local port. VS Code forwards it when
@@ -34,7 +34,11 @@ services:
                   "tombi-toml.tombi",
                   "editorconfig.editorconfig",
                   "ms-azuretools.vscode-containers"
-                  ${EXT_CLAUDE:-}${EXT_CODEX:-}${EXT_KILOCODE:-}${EXT_VIBE:-}${EXT_DOTNET:-}
+                  ${EXT_CLAUDE:+,"${EXT_CLAUDE}"}
+                  ${EXT_CODEX:+,"${EXT_CODEX}"}
+                  ${EXT_KILOCODE:+,"${EXT_KILOCODE}"}
+                  ${EXT_VIBE:+,"${EXT_VIBE}"}
+                  ${EXT_DOTNET:+,"${EXT_DOTNET}"}
                 ],
                 "settings": {
                   "chat.agentHost.byokModels.enabled": true,
