@@ -33,6 +33,8 @@ COPY --chmod=755 bin/xdg-open /usr/local/bin/xdg-open
 COPY --chmod=755 bin/cmd.exe /usr/local/bin/cmd.exe
 COPY --chmod=755 bin/sandbox-login /usr/local/bin/sandbox-login
 COPY --chmod=755 bin/sandbox-mcp /usr/local/bin/sandbox-mcp
+COPY --chmod=755 bin/sandbox-agent /usr/local/bin/sandbox-agent
+RUN for cli in claude codex kilo; do ln -s sandbox-agent "/usr/local/bin/$cli"; done
 COPY etc/sandbox.env /etc/sandbox.env
 COPY agents/claude/plugins /opt/sandbox-plugins
 

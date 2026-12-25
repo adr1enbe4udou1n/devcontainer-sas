@@ -1,0 +1,25 @@
+#!/bin/sh
+# Agent CLIs in the terminal (claude, codex, kilo are symlinks to this script):
+# run the binary bundled in the VS Code extension, so both always have the same version.
+set -eu
+
+name=$(basename "$0")
+case "$name" in
+    claude) extension=anthropic.claude-code binary='resources/native-binary/claude' ;;
+    codex) extension=openai.chatgpt binary='bin/linux-*/codex' ;;
+    kilo) extension=kilocode.kilo-code binary='bin/kilo' ;;
+    *) echo "sandbox-agent : à lancer via claude, codex ou kilo" >&2; exit 2 ;;
+esac
+
+# Old versions can remain next to the current one after an update: take the highest.
+# $binary is unquoted on purpose: it can hold a glob (architecture).
+path=$(ls -d "$HOME/.vscode-server/extensions/$extension"-[0-9]*/$binary 2>/dev/null | sort -V | tail -n 1)
+if [ -z "$path" ]; then
+    echo "$name : extension $extension non installée (profil absent, ou VS Code pas encore attaché)" >&2
+    exit 127
+fi
+
+# Codex ships its own rg next to its binary; last in PATH, so it never hides another tool.
+PATH="$PATH:$(dirname "$path")"
+export PATH
+exec "$path" "$@"
